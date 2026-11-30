@@ -3,8 +3,8 @@
 const Film=(()=>{const C=Score.CUE,V={p:V3(),q:V3(),fov:40,focus:8,ap:.012,roll:0,near:.12,box:30},p=V3(),q=V3(),tmp=V3();const E=(a,b,t)=>sm(a,b,t),world=(P,Q,F,o={})=>{V.p.set(...P);V.q.set(...Q);V.fov=F;V.focus=o.fd||V.p.distanceTo(V.q);V.ap=o.ap===undefined?.012:o.ap;V.box=o.box||30;V.roll=o.roll||0};const rp=t=>Path.stateAt(t).ren,cp=t=>Path.stateAt(t).curse,pp=t=>Path.stateAt(t).pon;
  const SHOTS=[
  [0,6,t=>{const u=E(3.8,6,t),D=lerp(17,9,u);world([lerp(-4,1,u),lerp(5.2,2.2,u),D],[0,2.1,-1.5],lerp(34,42,u),{ap:.018,box:32})}],
- [6,9.6,t=>{const u=(t-6)/3.6;world([lerp(-2.4,-1.6,u),1.65,lerp(4.8,3.8,u)],[.55,.75,1.1],35,{ap:.018,fd:3.4,box:10})}],
- [9.6,12,t=>{const u=E(9.6,12,t);world([lerp(2.4,3.1,u),1.25,lerp(3.3,2.7,u)],[.35,.72,1.1],38,{ap:.014,fd:3,box:10,roll:.02})}],
+ [6,9.6,t=>{const u=(t-6)/3.6;world([lerp(-3.1,-2.5,u),1.75,lerp(5.2,4.3,u)],[.35,.82,1.12],42,{ap:.012,fd:4.2,box:13})}],
+ [9.6,12,t=>{const u=E(9.6,12,t);world([lerp(2.9,3.4,u),1.55,lerp(4.1,3.5,u)],[.35,.76,1.1],42,{ap:.010,fd:3.7,box:13,roll:.02})}],
  [12,16.8,t=>{const u=E(12,16.8,t);world([lerp(-5.8,-4.4,u),lerp(3.7,2.7,u),lerp(4.8,3.8,u)],[0,3.1,-5.7],lerp(39,45,u),{ap:.012,box:26})}],
  [16.8,21.6,t=>{const u=E(16.8,21.6,t);world([lerp(4.9,3.8,u),1.15,lerp(2.3,1.6,u)],[0,2.4,-5.2],44,{ap:.009,box:26,roll:-.025})}],
  [21.6,24,t=>{const u=(t-21.6)/2.4;world([lerp(-1.9,-1.1,u),2.1,lerp(3.2,2.6,u)],[0,1.4,-1.4],35,{ap:.018,box:16})}],

@@ -21,10 +21,10 @@ const Curse=(()=>{
  const tendrils=[];for(let k=0;k<8;k++){const beads=[],a=joint(g,0,0,0);for(let i=0;i<7;i++){const r=.12*(1-i/8);const q=mm(Geo.sphere(r,10,7),M.flesh,[0,0,0],null,null,a);beads.push(q)}tendrils.push({beads,a,seed:k*.77})}
  // shadow pool below body
  const pool=mm(new THREE.CircleGeometry(2.8,48),Mat.make('plain',{color:'#030208',rough:.9}),[0,.022,0],[-PI/2,0,0],[1,.65,1],g);pool.receiveShadow=true;
- function update(ctx){const t=ctx.t,c=Path.stateAt(t).curse,C=Score.CUE,rise=sm(11.5,19,t),hit=pulse(t,C.BLACK-.04,.04,.75),dead=sm(C.RELEASE-2,C.RELEASE+1.5,t),gone=sm(C.RELEASE+1.5,C.RELEASE+4,t);
+ function update(ctx){const t=ctx.t,c=Path.stateAt(t).curse,C=Score.CUE,rise=sm(11.5,19,t),hit=pulse(t,C.BLACK-.04,.04,.75),dead=sm(C.RELEASE-2,C.RELEASE+1.5,t),gone=sm(C.RELEASE+1.5,C.RELEASE+4,t),clash=Score.pulses(t,[24,26.4,28.8,31.2,33.6,36,38.4,40.8],.03,.5);
   g.visible=t>9.5&&gone<1;g.position.set(c[0],c[1],c[2]);g.rotation.y=c[3];const sc=(.15+.85*rise)*(1-.75*dead);g.scale.setScalar(sc);g.rotation.z=.06*Math.sin(t*.8)+.25*hit;
-  body.position.y=2.3+.25*Math.sin(t*1.15)+hit*.4+dead*.8;body.rotation.x=.12*Math.sin(t*.9)-hit*.6+dead*.8;body.rotation.z=.12*Math.sin(t*.73);
-  head.rotation.x=.15*Math.sin(t*1.6)-.25*hit;head.rotation.y=.25*Math.sin(t*.63);mouth.scale.set(1+.2*Math.sin(t*3),1+.8*sm(20,27,t)*(1-dead),1);eyes.forEach((e,i)=>e.scale.y=1.55+.3*Math.sin(t*5+i));
+  body.position.y=2.3+.25*Math.sin(t*1.15)+hit*.4+dead*.8;body.rotation.x=.12*Math.sin(t*.9)-hit*.6+dead*.8-.36*clash;body.position.z=.24*clash;body.rotation.z=.12*Math.sin(t*.73);
+  head.rotation.x=.15*Math.sin(t*1.6)-.25*hit;head.rotation.y=.25*Math.sin(t*.63);mouth.scale.set(1+.2*Math.sin(t*3),1+.8*sm(20,27,t)*(1-dead),1);eyes.forEach((e,i)=>e.scale.y=1.55+.3*Math.sin(t*5+i));M.violet.emissiveIntensity=.45+dead*1.5+clash*.35;
   const attack=sm(20,24,t)*(1-dead),rage=sm(52.8,60,t)*(1-dead);arms.forEach((a,i)=>{const w=t*(1.1+i*.18)+a.seed,sw=Math.sin(w),sw2=Math.sin(w*1.7+.5);a.rootj.rotation.x=.35+.5*sw*attack-.65*hit+.3*dead;a.rootj.rotation.z=a.sx*(.65+.35*sw2*attack+.25*rage);a.el.rotation.x=-.7-.55*Math.max(0,Math.sin(w+1.2))*attack+1.1*hit;a.wr.rotation.x=.3*Math.sin(w*2.3);a.hand.scale.setScalar(1+.4*attack+.5*hit)});
   tendrils.forEach((tn,k)=>{const baseA=k/8*PI*2+t*.15;for(let i=0;i<tn.beads.length;i++){const u=i/6,r=(1-u)*.9+.15,x=Math.sin(baseA+u*2.3)*1.15*(1-u*.25),z=-.15+Math.cos(baseA+u*1.8)*.75,y=2.1-u*(1.9+.7*Math.sin(t+k))+(.18*Math.sin(t*2.4+k+u*4));tn.beads[i].position.set(x,y,z);tn.beads[i].scale.setScalar((1-u*.55)*(1+.25*hit)*(1-dead*.7))}});
   pool.scale.set(1+.3*attack, .65+.2*attack,1);pool.material.opacity=.9;pool.rotation.z=t*.04;

@@ -49,7 +49,7 @@ const Score=(()=>{
  S.recent=(tr,t,w)=>{const A=T[tr],out=[];for(let i=idxAt(A,t);i>=0&&A[i].t>t-w;i--)out.push(A[i]);const L=liveEv[tr];if(L)for(const e of L)if(e.t<=t&&e.t>t-w)out.push(e);return out};
  S.env=(tr,t,decay=.35,filt)=>{let s=0;const w=decay*5,A=T[tr];for(let i=idxAt(A,t);i>=0&&A[i].t>t-w;i--)if(!filt||filt(A[i]))s+=A[i].v*Math.exp(-(t-A[i].t)/decay);const L=liveEv[tr];if(L)for(const e of L)if(e.t<=t&&e.t>t-w&&(!filt||filt(e)))s+=e.v*Math.exp(-(t-e.t)/decay);return s};
  S.beat=t=>{const b=t/BEAT,i=Math.floor(b);return{i,f:b-i}};S.bar=t=>{const b=t/BAR,i=Math.floor(b);return{i,f:b-i}};
- S.level=keyedLin([[0,.12],[6,.25],[12,.4],[24,.85],[43.2,.18],[52.8,.35],[61.8,.9],[62.1,.08],[62.4,1],[69.6,1],[81.6,.4],[88.8,.25],[96,.05]]);
+ S.pulses=(t,arr,a,d)=>{let z=0;for(const x of arr)z=Math.max(z,pulse(t,x-a,a,d));return z};S.level=keyedLin([[0,.12],[6,.25],[12,.4],[24,.85],[43.2,.18],[52.8,.35],[61.8,.9],[62.1,.08],[62.4,1],[69.6,1],[81.6,.4],[88.8,.25],[96,.05]]);
  S.sing=t=>{const A=T.voice,i=idxAt(A,t);if(i<0)return{m:69,a:0};const e=A[i],u=t-e.t,p=i>0?A[i-1]:e,g=sm(0,.07,u),a=e.v*sm(0,.06,u)*(1-sm(e.d-.02,e.d+.25,u));return{m:lerp(Math.abs(p.m-e.m)<9?p.m:e.m,e.m,g)+.16*Math.sin(u*31)*sm(.2,.55,u),a,e}};
  return S;
 })();

@@ -1,0 +1,10 @@
+'use strict';
+// ---- PLAYER: pointer/keyboard control for the standalone HTML. Capture mode bypasses all interaction. ----
+const Player=(()=>{let started=false,down=null,helpT=0;const hud=()=>document.getElementById('hud');
+ function say(s,ms=2500){const h=hud();if(!h)return;h.textContent=s;h.style.opacity=1;clearTimeout(say.q);say.q=setTimeout(()=>h.style.opacity=0,ms)}
+ function start(){if(started)return;started=true;Sound.open();Sound.prepare().then(()=>{if(Sound.ctx)Sound.play(Main.T)})}
+ function key(e){if(e.repeat)return;const F=Film.free,k=e.key.toLowerCase();if(k===' '||k==='enter'){e.preventDefault();start();say('space: sound · drag: look · wheel: zoom · m: mute')}else if(k==='m'){start();Sound.mute(!Sound.muted);say(Sound.muted?'muted':'sound on')}else if(k==='p'){Film.printLock=Film.printLock===undefined?1:undefined;say(Film.printLock?'print held':'print released')}else if(k==='r'){Film.free.tride=Film.free.tride?0:1;say(Film.free.tride?'riding the cursed current':'directed camera')}else if(k==='arrowleft'){F.tyaw+=.22;F.hold=4}else if(k==='arrowright'){F.tyaw-=.22;F.hold=4}else if(k==='arrowup'){F.tpitch+=.12;F.hold=4}else if(k==='arrowdown'){F.tpitch-=.12;F.hold=4}else if(k==='h'||k==='?')say('space sound · drag look · wheel zoom · arrows orbit · m mute · p print · r ride',5200)}
+ function init(){const c=document.getElementById('c');if(!c)return;addEventListener('keydown',key);c.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};c.setPointerCapture(e.pointerId);start()});c.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;down={x:e.clientX,y:e.clientY};Film.free.tyaw+=dx*.004;Film.free.tpitch+=dy*.003;Film.free.hold=4});c.addEventListener('pointerup',()=>down=null);c.addEventListener('wheel',e=>{e.preventDefault();Film.free.tzoom=clamp(Film.free.tzoom*(e.deltaY>0?1.08:.92),.55,1.8);Film.free.hold=4},{passive:false});setTimeout(()=>say('space / click for sound — drag to look',5200),1200)}
+ return{start,init};
+})();
+if(!Q.has('capture')&&typeof Player!=='undefined')Player.init();

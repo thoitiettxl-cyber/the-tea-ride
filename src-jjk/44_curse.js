@@ -2,7 +2,7 @@
 // ---- THE GRIEF-EATER: bone mask, liquid shadow body, wrong-jointed arms and hungry tendrils ----
 const Curse=(()=>{
  const root=new THREE.Group();root.name='curse';const ink=new THREE.MeshBasicMaterial({color:'#020207',side:THREE.BackSide});
- const M={flesh:Mat.make('skin',{color:'#080710',rough:.38,coat:.35}),mask:Mat.make('ceramic',{color:'#ded1b6',rough:.34,coat:.45}),eye:Mat.make('plain',{color:'#050007',rough:.6}),tooth:Mat.make('ceramic',{color:'#f0e3c0',rough:.38}),red:Mat.make('plain',{color:'#300008',emissive:'#d71933',emissiveI:.35,rough:.4}),violet:Mat.make('plain',{color:'#130022',emissive:'#6b22ff',emissiveI:.45,rough:.5})};
+ const M={flesh:Mat.make('skin',{color:'#181126',rough:.34,coat:.5}),mask:Mat.make('ceramic',{color:'#ded1b6',rough:.34,coat:.45}),eye:Mat.make('plain',{color:'#050007',rough:.6}),tooth:Mat.make('ceramic',{color:'#f0e3c0',rough:.38}),red:Mat.make('plain',{color:'#300008',emissive:'#d71933',emissiveI:.35,rough:.4}),violet:Mat.make('plain',{color:'#130022',emissive:'#6b22ff',emissiveI:.45,rough:.5})};
  function out(q,s=1.04){const o=new THREE.Mesh(q.geometry,ink);o.scale.setScalar(s);q.add(o)}
  function mm(g,m,p,r,s,parent){const q=Mat.mesh(g,m,{cast:true,receive:true});if(p)q.position.set(...p);if(r)q.rotation.set(...r);if(s)q.scale.set(...(Array.isArray(s)?s:[s,s,s]));(parent||root).add(q);return q}
  function joint(parent,x,y,z){const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);return g}

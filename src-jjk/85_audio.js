@@ -25,8 +25,8 @@ function synth(P){
  function voices(events,gain,pan,bright){for(const e of events)add(voiceNote(e.m,e.d,bright),e.t,e.v*gain,pan+(e.i%2?.06:-.06),.7)}
  // music
  if(!P.bankOnly){for(const e of P.tr.koto)add(pluck(e.m,{bright:e.v>.6,d:1.2}),e.t,e.v*.34,.28+.44*((e.i*37)%100)/100,.45);
-  for(const e of P.tr.bass)add(bass(e.m),e.t,e.v*.48,.5,.18);for(const e of P.tr.taiko)add(drum(e.sz||1,e.v>.8),e.t,e.v*.48,.5+(e.i%2?.04:-.04),.35);for(const e of P.tr.wood)add(click(e.hi),e.t,e.v*.34,e.hi?.7:.3,.2);for(const e of P.tr.shake)add(shaker(),e.t+(e.i%2?.006:0),e.v*.17,.65,.1);for(const e of P.tr.bell)add(bell(e.m),e.t,e.v*.28,.25+.5*((e.i*.37)%1),.6);
-  voices(P.tr.voice,.48,.44,0);voices(P.tr.voice2,.34,.62,1);for(const e of P.tr.strings)pad(e);for(const e of P.tr.hit)add(hit(),e.t,e.v*(e.black?.9:.48),.5,.45)}
+  for(const e of P.tr.bass)add(bass(e.m),e.t,e.v*.40,.5,.18);for(const e of P.tr.taiko)add(drum(e.sz||1,e.v>.8),e.t,e.v*.48,.5+(e.i%2?.04:-.04),.35);for(const e of P.tr.wood)add(click(e.hi),e.t,e.v*.34,e.hi?.7:.3,.2);for(const e of P.tr.shake)add(shaker(),e.t+(e.i%2?.006:0),e.v*.17,.65,.1);for(const e of P.tr.bell)add(bell(e.m),e.t,e.v*.28,.25+.5*((e.i*.37)%1),.6);
+  voices(P.tr.voice,.72,.44,0);voices(P.tr.voice2,.50,.62,1);for(const e of P.tr.strings)pad(e);for(const e of P.tr.hit)add(hit(),e.t,e.v*(e.black?.9:.48),.5,.45)}
  // world: footsteps, curse body, paper, wind/roomtone
  for(const e of P.tr.step)add(one.step(),e.t,e.v*(e.foot?.26:.22),e.foot?.54:.46,.1);for(const e of P.tr.curse)add(curseNoise(),e.t,e.v*.36,.45+.1*Math.sin(e.t),.3);for(const e of P.tr.paper)add(paper(e.tear),e.t,e.v*(e.seal?.5:.25),.48,.3);
  {let lp=0,lp2=0;for(let i=0;i<N;i++){const t=i/SR,n=rnd(),wind=sm(12,30,t)*(1-sm(82,90,t))*.018+sm(88,94,t)*.012;lp+=(n-lp)*.0008;lp2+=(rnd()-lp2)*.0008;const room=.006*Math.sin(TAU*.09*t)+.004*Math.sin(TAU*.13*t+2);FX.L[i]+=lp*wind+room;FX.R[i]+=lp2*wind+room*.8;FX.S[i]+=(lp+lp2)*wind*.25}}

@@ -45,7 +45,7 @@ const Stage=(()=>{
  mesh(Geo.box(1.4,.12,.7,.04,2),mats.wood,.7,.45,1.2);for(const x of[.15,1.25])mesh(Geo.box(.12,.8,.12,.03,1),mats.wood,x,.05,1.2);
  const jar=mesh(Geo.lathe([[.0,0],[.25,.02],[.34,.16],[.28,.42],[.20,.52],[.16,.58]],24),Mat.make('ceramic',{color:'#30465f',rough:.35,coat:.6}),.35,.72,1.15);
  // soft cinematic fills tied to the rooftop action
- const fillA=Lan.add({x:0,y:2.2,z:3.4,r:7,color:[.55,.8,1.8],gain:.38}),fillB=Lan.add({x:.6,y:1.2,z:1.1,r:4,color:[2.0,.75,.25],gain:.45});
+ const fillA=Lan.add({x:0,y:2.2,z:3.4,r:7,color:[.55,.8,1.8],gain:.78}),fillB=Lan.add({x:.6,y:1.2,z:1.1,r:4,color:[2.0,.75,.25],gain:.72});
  // memory talisman: larger, warm, torn later
  const charm=new THREE.Group();root.add(charm);const chp=Mat.mesh(Geo.box(.42,.68,.018,.012,1),mats.paper,{cast:true,receive:true});charm.add(chp);const redcord=Mat.mesh(Geo.torus(.12,.018,16,6),Mat.make('cloth',{color:'#c72e2e',rough:.85}),{cast:true,receive:true});redcord.position.y=.42;redcord.rotation.x=PI/2;charm.add(redcord);const chStroke=Mat.mesh(Geo.box(.055,.42,.022,.006,1),mats.ink,{cast:false,receive:false});chStroke.position.z=.012;charm.add(chStroke);charm.position.set(.15,1.2,.95);
  function update(ctx){const t=ctx.t;
@@ -53,7 +53,7 @@ const Stage=(()=>{
    lamps.forEach((o,i)=>{const die=i/10*8+12.5,off=sm(die,die+.7,t)*(1-sm(82+i*.35,84+i*.35,t)),base=(1-off)*(0.75+.12*Math.sin(t*3+o.seed));Lan.level(o.li,base);o.lamp.material.emissiveIntensity=.25+1.8*base;o.lamp.scale.setScalar(.92+.12*base);o.lamp.scale.y=1.2});
    talis.forEach(o=>{const fear=sm(12,24,t)*(1-sm(82,88,t));const wr=windResponse(t+o.seed,3.4,.34+.58*fear,o.seed*6.1);o.g.rotation.z=.04+wr[0]*.9+wr[2]*.18*fear;o.g.rotation.x=.05+wr[1]*.45;const burn=sm(24+o.seed*.35,25+o.seed*.35,t)*(1-sm(83+o.seed*.2,86+o.seed*.2,t));o.p.scale.y=1-.75*burn;o.p.material=burn>.5?mats.paper2:mats.paper;});
    const mem=sm(43.2,45.2,t)*(1-sm(52.0,52.8,t));charm.visible=t<62||t>81.6;charm.position.set(.15+.15*Math.sin(t*.5),1.2+.025*Math.sin(t*1.4),.95);charm.rotation.set(.12*Math.sin(t*.9),.25*Math.sin(t*.6),.08*Math.sin(t*.8));chp.scale.y=1-.48*sm(43.2,45.4,t);redcord.scale.setScalar(1+.08*Math.sin(t*2));charm.traverse(q=>{if(q.material&&q.material.emissive)q.material.emissiveIntensity=mem*.8});
-   moon.scale.setScalar(1+.015*Math.sin(t*.25));halo.rotation.z=t*.01;Lan.level(fillA,.28+.16*sm(52,62,t));Lan.level(fillB,.5+.2*sm(86,92,t));
+   moon.scale.setScalar(1+.015*Math.sin(t*.25));halo.rotation.z=t*.01;Lan.level(fillA,.58+.22*sm(52,62,t));Lan.level(fillB,.72+.28*sm(86,92,t));
  }
  Assets.add('stage',{build(){return root},update,order:10});
  return{root,lamps,talis,charm};

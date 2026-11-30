@@ -10,9 +10,9 @@ const Film=(()=>{const C=Score.CUE,V={p:V3(),q:V3(),fov:40,focus:8,ap:.012,roll:
  [21.6,24,t=>{const u=(t-21.6)/2.4;world([lerp(-1.9,-1.1,u),2.1,lerp(3.2,2.6,u)],[0,1.4,-1.4],35,{ap:.018,box:16})}],
  [24,28.8,t=>{const u=E(24,28.8,t),r=rp(t),c=cp(t);world([r[0]+lerp(3.8,2.8,u),lerp(.7,1.2,u),r[2]+lerp(4.5,3.5,u)],[lerp(r[0],c[0],.35),1.5,lerp(r[2],c[2],.35)],47,{ap:.008,box:25,roll:.035})}],
  [28.8,33.6,t=>{const u=(t-28.8)/4.8,r=rp(t),c=cp(t);world([lerp(c[0],r[0],.45)+2.4,2.9,lerp(c[2],r[2],.45)+3.8],[r[0],1.3,r[2]-.4],52,{ap:.007,box:28,roll:-.045})}],
- [33.6,38.4,t=>{const u=E(33.6,38.4,t),r=rp(t),q=pp(t);world([q[0]+lerp(-1.8,-.8,u),.82,q[2]+lerp(1.5,1.1,u)],[lerp(q[0],r[0],.5),1.05,lerp(q[2],r[2],.5)],38,{ap:.014,fd:2.2,box:12})}],
+ [33.6,38.4,t=>{const u=E(33.6,38.4,t),r=rp(t),q=pp(t);world([q[0]+lerp(-3.2,-2.4,u),1.25,q[2]+lerp(2.7,2.1,u)],[lerp(q[0],r[0],.68),1.15,lerp(q[2],r[2],.68)],42,{ap:.010,fd:3.4,box:16})}],
  [38.4,43.2,t=>{const u=E(38.4,43.2,t),r=rp(t),c=cp(t);world([lerp(c[0]+2.4,r[0]-2.2,u),lerp(2.8,1.1,u),lerp(c[2]+3.4,r[2]+3.0,u)],[r[0],1.25,r[2]],49,{ap:.009,box:24,roll:.06})}],
- [43.2,48,t=>{const u=E(43.2,48,t),r=rp(t);world([r[0]+lerp(-1.2,-.55,u),lerp(1.7,1.15,u),r[2]+lerp(1.7,1.05,u)],[r[0],.85,r[2]+.05],lerp(34,29,u),{ap:.022,fd:1.8,box:8})}],
+ [43.2,48,t=>{const u=E(43.2,48,t),r=rp(t),q=pp(t);world([r[0]+lerp(-2.6,-1.8,u),lerp(2.1,1.55,u),r[2]+lerp(3.2,2.5,u)],[lerp(r[0],q[0],.22),.95,lerp(r[2],q[2],.22)],lerp(42,36,u),{ap:.012,fd:3.2,box:14})}],
  [48,52.8,t=>{const u=E(48,52.8,t);world([lerp(-2.8,-1.5,u),1.15,lerp(2.7,1.9,u)],[.15,1.15,.95],32,{ap:.02,fd:2.5,box:10,roll:-.02})}],
  [52.8,57.6,t=>{const u=E(52.8,57.6,t),r=rp(t);world([r[0]+lerp(1.7,.9,u),lerp(.65,1.0,u),r[2]+lerp(2.3,1.8,u)],[r[0],1.25,r[2]-.15],40,{ap:.018,box:15,roll:.025})}],
  [57.6,62.4,t=>{const u=E(57.6,62.4,t),r=rp(t),c=cp(t);world([lerp(r[0]+3.4,c[0]+2.2,u),1.35,lerp(r[2]+3.1,c[2]+2.8,u)],[lerp(r[0],c[0],.35),1.35,lerp(r[2],c[2],.35)],50,{ap:.008,box:24,roll:-.04})}],
@@ -21,14 +21,14 @@ const Film=(()=>{const C=Score.CUE,V={p:V3(),q:V3(),fov:40,focus:8,ap:.012,roll:
  [69.6,74.4,t=>{const u=E(69.6,74.4,t),r=rp(t);world([r[0]+lerp(5.5,3.8,u),lerp(2.7,2.1,u),r[2]+lerp(6.3,4.5,u)],[r[0],1.6,r[2]-1.4],54,{ap:.007,box:34,roll:.025})}],
  [74.4,79.2,t=>{const u=(t-74.4)/4.8,r=rp(t),c=cp(t);world([c[0]+lerp(2.6,1.4,u),lerp(1.4,1.9,u),c[2]+lerp(2.8,2.1,u)],[lerp(c[0],r[0],.3),1.6,lerp(c[2],r[2],.3)],42,{ap:.014,box:22})}],
  [79.2,81.6,t=>{const u=(t-79.2)/2.4,r=rp(t);world([r[0]+lerp(1.4,.8,u),lerp(1.0,1.35,u),r[2]+lerp(2.2,1.7,u)],[r[0],1.45,r[2]-.6],36,{ap:.014,box:14})}],
- [81.6,86.4,t=>{const u=E(81.6,86.4,t),r=rp(t),q=pp(t);world([q[0]+lerp(-1.6,-.9,u),.75,q[2]+lerp(1.5,1.1,u)],[lerp(q[0],r[0],.35),.95,lerp(q[2],r[2],.35)],35,{ap:.02,fd:2,box:10})}],
+ [81.6,86.4,t=>{const u=E(81.6,86.4,t),r=rp(t),c=cp(t);world([lerp(5.2,3.6,u),lerp(3.8,2.6,u),lerp(6.5,5.2,u)],[lerp(c[0],r[0],.35),1.35,lerp(c[2],r[2],.35)],lerp(48,43,u),{ap:.010,box:28,roll:-.018})}],
  [86.4,91.2,t=>{const u=E(86.4,91.2,t),r=rp(t);world([r[0]+lerp(-2.8,-1.8,u),lerp(1.2,1.6,u),r[2]+lerp(2.7,2.1,u)],[r[0],1.15,r[2]],39,{ap:.018,box:17})}],
  [91.2,96.1,t=>{const u=smoother(91.2,95.8,t),D=lerp(7.5,12.5,u);world([lerp(1.2,-2.6,u),lerp(1.7,3.5,u),D],[0,2.0,-2.5],lerp(42,34,u),{ap:.012*(1-u),box:30})}]
  ];
  const free={yaw:0,pitch:0,zoom:1,tyaw:0,tpitch:0,tzoom:1,hold:0,ride:0,tride:0};
  function update(ctx){const t=ctx.t;let sh=SHOTS[SHOTS.length-1];for(const s of SHOTS)if(t<s[1]){sh=s;break}V.near=.12;V.shot=sh;sh[2](t);
   // print is a storytelling device: closed sheet, memory, black-frame punctuation, final seal
-  const open=1-sm(3.5,5.4,t),memory=sm(43.2,45,t)*(1-sm(52.1,52.8,t)),close=sm(C.PRINT,C.PRINT+1.2,t),hitpr=pulse(t,C.BLACK-.02,.035,.09);const pr=clamp(open+memory*.72+close+hitpr*.35,0,1);LU.uPrint.value=Film.printLock===undefined?pr:Film.printLock;Post.fin.uBorder.value=clamp(open+memory*.5+close,0,1);Post.fin.uSeal.value=t<5?sm(2.4,2.8,t)*(1-sm(3.4,4,t)):clamp((t-C.SEAL)/.16);
+  const open=1-sm(3.5,5.4,t),memory=sm(44.1,45.6,t)*(1-sm(52.1,52.8,t)),close=sm(C.PRINT,C.PRINT+1.2,t),hitpr=pulse(t,C.BLACK-.02,.035,.09);const pr=clamp(open+memory*.72+close+hitpr*.35,0,1);LU.uPrint.value=Film.printLock===undefined?pr:Film.printLock;Post.fin.uBorder.value=clamp(open+memory*.5+close,0,1);Post.fin.uSeal.value=t<5?sm(2.4,2.8,t)*(1-sm(3.4,4,t)):clamp((t-C.SEAL)/.16);
   const B=Post.fin.uBlocks.value,k=i=>sm(0,.16,t-i*Score.BEAT);if(t<5)B.set(k(0),k(1),k(2),k(3));else B.set(1,1,1,1);
   Post.fin.uFade.value=t<.2?1-sm(0,.2,t):sm(95.65,96,t);Post.fin.uFlash.value=pulse(t,C.BLACK-.025,.05,.24)*1.2+pulse(t,C.DOMAIN,.08,.8)*.12+pulse(t,C.RELEASE,.1,1.5)*.08;
   // optional look-around (same interaction contract as the source film)
